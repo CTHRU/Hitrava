@@ -1044,6 +1044,11 @@ class HiTrackFile:
             csv_reader = csv.reader(self.hitrack_file, delimiter=';')
             for line_number, line in enumerate(csv_reader, start=1):
                 data_list.clear()
+                # Running Course exports may contain an empty separator before the
+                # trailing actionSummary metadata block.  csv.reader returns an
+                # empty list for that line, so there is no record type to inspect.
+                if not line:
+                    continue
                 if line[0] == 'tp=lbs':  # Location line format: tp=lbs;k=_;lat=_;lon=_;alt=_;t=_
                     for data_index in [5, 2, 3]:  # Parse parameters t, lat, lon parameters (alt not parsed)
                         data_list.append(line[data_index].split('='))  # Parse values after the '=' character
